@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Growth and Media Investment Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --gold: #C9A84C;
+    --mint: #afddb3;
+    --steel: #B8C8DC;
+    --gold-light: #e8cc84;
+    --beige: #FAF7F2;
+    --beige-mid: #F0EBE1;
+    --beige-dark: #DDD5C8;
+    --text-dark: #1a1a2e;
+    --text-mid: #3d4a5c;
+    --text-muted: #6b7a8d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--beige);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: var(--navy);
+    padding: 80px 64px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 440px; height: 440px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 310px; height: 310px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.07);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(184,200,220,0.8);
+    letter-spacing: 0.04em;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-sub span { display: flex; align-items: center; gap: 6px; }
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+    opacity: 0.7;
+  }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 64px; }
+
+  .section {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--beige-dark);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 36px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .metric-card {
+    background: #fff;
+    border: 1px solid var(--beige-dark);
+    border-radius: 12px;
+    padding: 22px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--beige-dark);
+  }
+  .metric-card.gold::after { background: var(--gold); }
+  .metric-card.mint::after { background: var(--mint); }
+  .metric-card.amber::after { background: #e09a2a; }
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-card.gold .metric-value { color: var(--gold); }
+  .metric-card.mint .metric-value { color: #3a9e5f; }
+  .metric-card.amber .metric-value { color: #b07820; }
+  .metric-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .thesis {
+    background: #fff;
+    border: 1px solid var(--beige-dark);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 32px 36px;
+  }
+  .thesis p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--text-mid);
+  }
+  .thesis strong { color: var(--navy); font-weight: 600; }
+
+  .channels { display: flex; flex-direction: column; gap: 22px; }
+  .channel-row { display: flex; align-items: center; gap: 20px; }
+  .channel-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-mid);
+    width: 160px;
+    flex-shrink: 0;
+  }
+  .channel-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--beige-mid);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .channel-bar { height: 100%; border-radius: 999px; background: var(--gold); }
+  .channel-bar.b { background: var(--steel); }
+  .channel-bar.c { background: var(--mint); }
+  .channel-pct {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    width: 40px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .channel-pct.b { color: #5a7e99; }
+  .channel-pct.c { color: #3a9e5f; }
+
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .compare-table th {
+    background: var(--navy);
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel);
+  }
+  .compare-table th:first-child { color: rgba(184,200,220,0.5); }
+  .compare-table th:nth-child(2) { color: var(--gold); }
+  .compare-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--beige-mid);
+    color: var(--text-mid);
+    background: #fff;
+    vertical-align: middle;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: var(--beige); }
+  .compare-table td:first-child {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--beige);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .badge-gold { background: rgba(201,168,76,0.12); color: #8a6e2f; border: 1px solid rgba(201,168,76,0.3); }
+  .badge-steel { background: rgba(184,200,220,0.2); color: #3d5a73; border: 1px solid rgba(184,200,220,0.4); }
+  .badge-mint { background: rgba(175,221,179,0.2); color: #2d7a44; border: 1px solid rgba(175,221,179,0.5); }
+  .badge-amber { background: rgba(224,154,42,0.1); color: #8a5e10; border: 1px solid rgba(224,154,42,0.3); }
+
+  .funnel-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-bottom: 32px;
+  }
+  .funnel-step {
+    background: #fff;
+    border: 1px solid var(--beige-dark);
+    border-right: none;
+    padding: 20px 16px;
+    text-align: center;
+    position: relative;
+  }
+  .funnel-step:first-child { border-radius: 10px 0 0 10px; }
+  .funnel-step:last-child { border-right: 1px solid var(--beige-dark); border-radius: 0 10px 10px 0; }
+  .funnel-step::after {
+    content: '›';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--beige-dark);
+    z-index: 1;
+  }
+  .funnel-step:last-child::after { display: none; }
+  .funnel-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .funnel-step-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .funnel-step-rate {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .funnel-note {
+    background: #0B2545;
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-size: 13px;
+    color: rgba(232,238,245,0.88);
+    line-height: 1.7;
+  }
+  .funnel-note strong { color: var(--gold); font-weight: 600; }
+
+  .scenario-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .scenario-table th {
+    background: var(--beige-mid);
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--beige-dark);
+  }
+  .scenario-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--beige-mid);
+    color: var(--text-mid);
+    background: #fff;
+    vertical-align: middle;
+  }
+  .scenario-table tr:last-child td { border-bottom: none; }
+  .scenario-table td:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .scenario-table tr.featured td { background: #fffbf2; }
+  .scenario-table tr.featured td:first-child { color: var(--gold); }
+  .scenario-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .label-current { background: rgba(201,168,76,0.12); color: #8a6e2f; }
+  .label-optimistic { background: rgba(175,221,179,0.2); color: #2d7a44; }
+  .label-conservative { background: rgba(184,200,220,0.2); color: #3d5a73; }
+  .roas-tag {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(175,221,179,0.5);
+  }
+  .roas-conservative { background: rgba(184,200,220,0.15); color: #3d5a73; border-color: rgba(184,200,220,0.4); }
+  .roas-central { background: rgba(201,168,76,0.1); color: #8a6e2f; border-color: rgba(201,168,76,0.3); }
+  .roas-optimistic { background: rgba(175,221,179,0.2); color: #2d7a44; border-color: rgba(175,221,179,0.5); }
+
+  .roadmap { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+  .phase-card {
+    background: #fff;
+    border: 1px solid var(--beige-dark);
+    border-radius: 14px;
+    padding: 28px 24px;
+  }
+  .phase-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--beige-dark);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .phase-name {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .phase-investment {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .phase-metric {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+  }
+  .phase-obj {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .rec-box {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 40px 44px;
+    display: flex;
+    gap: 36px;
+    align-items: flex-start;
+  }
+  .rec-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--gold);
+  }
+  .rec-text { font-size: 16px; line-height: 1.85; color: rgba(232,238,245,0.9); }
+  .rec-text strong { color: var(--gold); font-weight: 600; }
+
+  .footer {
+    background: var(--navy);
+    padding: 36px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-meta { font-size: 12px; color: rgba(184,200,220,0.5); }
+
+  .callout {
+    background: #fff8ed;
+    border: 1px solid rgba(224,154,42,0.25);
+    border-left: 3px solid #e09a2a;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: #7a5010;
+    line-height: 1.65;
+    margin-top: 20px;
+  }
+  .callout strong { color: #5a3a08; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 50px 28px; }
+    .hero h1 { font-size: 36px; }
+    .wrap { padding: 0 28px; }
+    .metrics-grid { grid-template-columns: repeat(2,1fr); }
+    .funnel-grid { grid-template-columns: repeat(3,1fr); }
+    .roadmap { grid-template-columns: 1fr; }
+    .rec-box { flex-direction: column; gap: 20px; padding: 28px; }
+    .footer { padding: 28px; }
+  }
+  @media (max-width: 500px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+    .funnel-grid { grid-template-columns: repeat(2,1fr); }
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Media Investment Report</div>
+    <h1>Executive <span>Growth</span> and Media Analysis</h1>
+    <div class="hero-sub">
+      <span><span class="dot"></span> QuickBooks Incentive Campaign</span>
+      <span><span class="dot"></span> Realistic Funnel Projections</span>
+      <span><span class="dot"></span> 10-Day Validation Model</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="section">
+    <div class="section-label">Overview</div>
+    <div class="section-title">Executive Dashboard</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">$300</div>
+        <div class="metric-label">Test Budget</div>
+      </div>
+      <div class="metric-card gold">
+        <div class="metric-value">$6K</div>
+        <div class="metric-label">Annual Value per Client</div>
+      </div>
+      <div class="metric-card mint">
+        <div class="metric-value">1</div>
+        <div class="metric-label">Break-Even Client</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">5 to 20</div>
+        <div class="metric-label">Estimated Leads</div>
+      </div>
+      <div class="metric-card amber">
+        <div class="metric-value">$15 to $60</div>
+        <div class="metric-label">Est. Cost per Lead</div>
+      </div>
+      <div class="metric-card gold">
+        <div class="metric-value">20× to 40×</div>
+        <div class="metric-label">Realistic ROAS Target</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Rationale</div>
+    <div class="section-title">Investment Thesis</div>
+    <div class="thesis">
+      <p>A single new client is worth approximately <strong>$6,000 annually</strong>. With a campaign budget of only <strong>$300</strong>, acquiring one client produces a highly favorable economic outcome. The QuickBooks incentive reduces friction and creates a compelling acquisition offer. However, tax and accounting services have a <strong>longer sales cycle</strong> than impulse purchases . The realistic expectation for a 10-day campaign is to generate qualified leads and booked consultations, not immediate client closings.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Funnel Model</div>
+    <div class="section-title">Realistic Acquisition Funnel</div>
+    <div class="funnel-grid">
+      <div class="funnel-step">
+        <div class="funnel-step-label">Impressions</div>
+        <div class="funnel-step-num">10K to 20K</div>
+        <div class="funnel-step-rate">$300 budget</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-label">Clicks</div>
+        <div class="funnel-step-num">200 to 600</div>
+        <div class="funnel-step-rate">2 to 3% CTR</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-label">Leads</div>
+        <div class="funnel-step-num">5 to 20</div>
+        <div class="funnel-step-rate">~3% conversion</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-label">Consultations</div>
+        <div class="funnel-step-num">2 to 8</div>
+        <div class="funnel-step-rate">30 to 40% show rate</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-step-label">Clients Closed</div>
+        <div class="funnel-step-num">1 to 3</div>
+        <div class="funnel-step-rate">25 to 40% close rate</div>
+      </div>
+    </div>
+    <div class="funnel-note">
+      <strong>What to measure in the first 10 days:</strong> leads generated and consultations booked. Not clients closed. Tax clients typically take 2 to 8 weeks from first contact to signing. A successful validation campaign ends with a full pipeline, not a full client roster.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Budget Split</div>
+    <div class="section-title">Channel Allocation Strategy</div>
+    <div class="channels">
+      <div class="channel-row">
+        <div class="channel-name">Instagram Reels</div>
+        <div class="channel-bar-wrap"><div class="channel-bar" style="width:70%"></div></div>
+        <div class="channel-pct">70%</div>
+      </div>
+      <div class="channel-row">
+        <div class="channel-name">Facebook Feed</div>
+        <div class="channel-bar-wrap"><div class="channel-bar b" style="width:20%"></div></div>
+        <div class="channel-pct b">20%</div>
+      </div>
+      <div class="channel-row">
+        <div class="channel-name">YouTube Shorts</div>
+        <div class="channel-bar-wrap"><div class="channel-bar c" style="width:10%"></div></div>
+        <div class="channel-pct c">10%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Platform Analysis</div>
+    <div class="section-title">Meta vs. YouTube: Strategic Assessment</div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Meta Ecosystem</th>
+          <th>YouTube Shorts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Primary Objective</td>
+          <td><span class="badge badge-gold">Lead Generation</span></td>
+          <td><span class="badge badge-steel">Authority and Reach</span></td>
+        </tr>
+        <tr>
+          <td>Projected Reach</td>
+          <td>8,000 to 20,000</td>
+          <td>20,000 to 50,000</td>
+        </tr>
+        <tr>
+          <td>Projected Leads</td>
+          <td>4 to 18</td>
+          <td>1 to 4</td>
+        </tr>
+        <tr>
+          <td>Expected Cost per Lead</td>
+          <td>$15 to $60</td>
+          <td>$50 to $150</td>
+        </tr>
+        <tr>
+          <td>Sales Cycle Impact</td>
+          <td><span class="badge badge-amber">2 to 8 weeks to close</span></td>
+          <td><span class="badge badge-steel">Brand awareness first</span></td>
+        </tr>
+        <tr>
+          <td>Conversion Potential</td>
+          <td><span class="badge badge-mint">High</span></td>
+          <td><span class="badge badge-steel">Moderate</span></td>
+        </tr>
+        <tr>
+          <td>Recommendation</td>
+          <td>Primary Investment Channel</td>
+          <td>Supplementary Awareness</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Projections</div>
+    <div class="section-title">Financial Scenario Modeling</div>
+    <table class="scenario-table">
+      <thead>
+        <tr>
+          <th>Budget</th>
+          <th>Estimated Leads</th>
+          <th>Clients Closed (60 days)</th>
+          <th>Annual Revenue</th>
+          <th>Realistic ROAS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="featured">
+          <td>$300 <span class="scenario-label label-current">Current</span></td>
+          <td>5 to 20</td>
+          <td>1 to 3</td>
+          <td>$6,000 to $18,000</td>
+          <td><span class="roas-tag roas-central">20× to 60×</span></td>
+        </tr>
+        <tr>
+          <td>$1,000</td>
+          <td>17 to 65</td>
+          <td>3 to 8</td>
+          <td>$18,000 to $48,000</td>
+          <td><span class="roas-tag roas-central">18× to 48×</span></td>
+        </tr>
+        <tr>
+          <td>$3,000</td>
+          <td>50 to 200</td>
+          <td>8 to 20</td>
+          <td>$48,000 to $120,000</td>
+          <td><span class="roas-tag roas-central">16× to 40×</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Note on ROAS:</strong> Figures above reflect a central, realistic scenario assuming a 25 to 40% consultation-to-client close rate and a 60-day window for deals to close. A best-case scenario (higher close rates, faster decisions) could reach 80× to 120×, but this should be treated as the ceiling, not the target.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Execution Plan</div>
+    <div class="section-title">90-Day Scaling Roadmap</div>
+    <div class="roadmap">
+      <div class="phase-card">
+        <div class="phase-num">01</div>
+        <div class="phase-name">Validation</div>
+        <div class="phase-investment">$300</div>
+        <div class="phase-metric">Target: 5 to 20 leads, 2 to 8 consultations</div>
+        <div class="phase-obj">Prove offer and market fit. Measure cost per lead and consultation show rate. Do not judge success by clients closed.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">02</div>
+        <div class="phase-name">Optimization</div>
+        <div class="phase-investment">$1,000 to $1,500</div>
+        <div class="phase-metric">Target: reduce CPL below $30, improve show rate</div>
+        <div class="phase-obj">Double down on the audiences and creatives that produced the lowest cost per consultation. Cut what did not perform.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">03</div>
+        <div class="phase-name">Scale</div>
+        <div class="phase-investment">$3,000+</div>
+        <div class="phase-metric">Target: 8 to 20 new clients per cycle</div>
+        <div class="phase-obj">Accelerate spend on proven channels with a predictable cost per acquisition established in the prior phases.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Conclusion</div>
+    <div class="section-title">Executive Recommendation</div>
+    <div class="rec-box">
+      <div class="rec-icon">&#10132;</div>
+      <div class="rec-text">
+        Proceed with the <strong>10-day validation campaign</strong> on Meta as primary channel. Define success by <strong>leads generated and consultations booked</strong>, not clients closed. Track cost per lead closely. Financial services on Meta typically land between $15 and $60. If CPL stays under $40 and consultation show rates are above 30%, scale immediately. The QuickBooks incentive is a genuine differentiator and should be front and center in all creatives.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-meta">Confidential · Media Investment Report · 2026</div>
+  <div class="footer-meta">Strategic Growth Forecast</div>
+</div>
+
+</body>
+</html>
